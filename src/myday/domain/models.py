@@ -47,7 +47,7 @@ class SectionItem:
 class DaySection:
     module_name: str
     title: str
-    items: list[Sectionitem] = field(default_factory=list)
+    items: list[SectionItem] = field(default_factory=list)
     empty_message: str = "Nothing here yet"
     summary: str = ""
     accent_color: str = "cyan"
