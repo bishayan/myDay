@@ -1,6 +1,7 @@
 from datetime import date, timedelta
 
 
+# Create the Reminders table if it does not exist yet
 def setup_reminders(con):
     con.execute("""
         CREATE TABLE IF NOT EXISTS Reminders (
@@ -13,6 +14,7 @@ def setup_reminders(con):
     con.commit()
 
 
+# Save a reminder scheduled N days from today (defaults to 1 = tomorrow)
 def add_reminder(con, content, days_from_today=1):
     target_date = (date.today() + timedelta(days=days_from_today)).isoformat()
     con.execute(
@@ -23,7 +25,7 @@ def add_reminder(con, content, days_from_today=1):
     print(f"Reminder saved for {target_date}.")
 
 
-# Show all reminders scheduled to surface today
+# Show all reminders scheduled for target_date (defaults to today)
 def show_reminders(con, target_date=None):
     if target_date is None:
         target_date = date.today().isoformat()
@@ -35,7 +37,7 @@ def show_reminders(con, target_date=None):
     if not rows:
         print("No reminders for this day.")
         return []
-    # Number items 1, 2, 3... for this day while keeping real DB id inside rows
+    # Number items 1, 2, 3... for this day while keeping the real DB id in rows
     for num, (rem_id, content, seen) in enumerate(rows, start=1):
         mark = "[X]" if seen == 1 else "[!]"
         print(f"{num}. {mark} {content}")
